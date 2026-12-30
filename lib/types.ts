@@ -135,6 +135,7 @@ export interface InvoiceItem {
   id: string;
   invoice_id: string;
   sort_order: number;
+  item_no: number | null;
   item_code: string | null;
   description: string;
   qty: number;
