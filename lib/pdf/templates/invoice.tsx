@@ -2,6 +2,7 @@ import { Document, View, Text, Image, StyleSheet } from "@react-pdf/renderer";
 import { BasePage, COLORS } from "@/lib/pdf/letterhead";
 import { BRAND } from "@/lib/pdf/fonts";
 import { formatAmount } from "@/lib/utils/money";
+import { itemNumbers } from "@/lib/utils/item-no";
 import { formatDocDate } from "@/lib/utils/dates";
 import type { InvoiceWithItems, CompanySettings } from "@/lib/types";
 
@@ -90,10 +91,10 @@ const s = StyleSheet.create({
 
 function ItemBlock({
   item,
-  index,
+  itemNo,
 }: {
   item: InvoiceWithItems["items"][number];
-  index: number;
+  itemNo: number;
 }) {
   const rate = Number(item.vat_rate).toFixed(2);
   return (
@@ -113,7 +114,7 @@ function ItemBlock({
 
       {/* Row 2: item no · qty · VAT Taxes · vat amount */}
       <View style={[s.row, { marginTop: 4 }]}>
-        <Text style={[s.cItem, s.bt, { paddingLeft: 7 }]}>{(index + 1) * 10}.</Text>
+        <Text style={[s.cItem, s.bt, { paddingLeft: 7 }]}>{itemNo}.</Text>
         <View style={[s.cMid, { flexDirection: "row" }]}>
           <Text style={[s.bt, { width: 68, textAlign: "center" }]}>{qtyText(item.qty)}</Text>
           <Text style={s.bt}>VAT </Text>
@@ -159,6 +160,7 @@ export function InvoicePdf({
 }) {
   const tin = company?.tin ?? "20724729-001";
   const addr = (doc.customer_address ?? "").split("\n");
+  const numbers = itemNumbers(doc.items);
 
   return (
     <Document title={`Invoice ${doc.invoice_no}`} author="Bade Automobile Ltd">
@@ -228,7 +230,7 @@ export function InvoicePdf({
           </View>
 
           {doc.items.map((it, i) => (
-            <ItemBlock key={it.id} item={it} index={i} />
+            <ItemBlock key={it.id} item={it} itemNo={numbers[i]} />
           ))}
 
           <View style={s.totalRow}>
