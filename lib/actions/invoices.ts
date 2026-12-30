@@ -68,6 +68,7 @@ export async function saveInvoice(
     const gross = round2(net + vat);
     return {
       sort_order: i,
+      item_no: it.item_no,
       item_code: it.item_code,
       description: it.description,
       qty: it.qty,
