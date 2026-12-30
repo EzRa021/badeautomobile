@@ -26,6 +26,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const COLUMNS: ColumnDef[] = [
+  { key: "item_no", label: "Item", kind: "number", width: "4.5rem", placeholder: "Auto" },
   { key: "item_code", label: "Code", width: "7rem", placeholder: "90072381" },
   { key: "description", label: "Description", grow: true, placeholder: "Service or part" },
   { key: "qty", label: "Qty", kind: "number", width: "4.5rem" },
@@ -42,6 +43,7 @@ function deriveRow(row: Row): Row {
 function seedRows(record?: InvoiceWithItems): Row[] {
   if (record?.items?.length) {
     return record.items.map((it) => ({
+      item_no: String(it.item_no ?? ""),
       item_code: it.item_code ?? "",
       description: it.description,
       qty: String(it.qty ?? ""),
@@ -127,6 +129,7 @@ export function InvoiceForm({
       setRows(
         p.items.map((it) =>
           deriveRow({
+            item_no: String(it.item_no ?? ""),
             item_code: it.item_code ?? "",
             description: it.description ?? "",
             qty: String(it.qty ?? 1),
