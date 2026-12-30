@@ -1,6 +1,8 @@
 import { getDocumentProxy } from "unpdf";
 
 export interface ParsedPoItem {
+  /** The PO's own line number, exactly as printed (10, 40, …). */
+  item_no: number;
   item_code: string;
   description: string;
   qty: number;
@@ -78,7 +80,7 @@ export async function parseNestlePo(data: Uint8Array): Promise<ParsedPo> {
   // headers get inserted between the header line and its quantity line — so
   // the quantity line is searched for anywhere before the *next* item's
   // header, not just on the immediately following line.
-  const headerRe = /^(\d{1,3})\s+(\d{6,})\s+(.+)$/;
+  const headerRe = /^(\d{1,5})\s+(\d{6,})\s+(.+)$/;
   const qtyRe = /^([\d,]+(?:\.\d+)?)\s+([A-Za-z]+)\s+([\d,]+\.\d{2})\s+([\d,]+\.\d{2})/;
 
   const headerIdx: number[] = [];
@@ -100,6 +102,7 @@ export async function parseNestlePo(data: Uint8Array): Promise<ParsedPo> {
     if (!q) continue;
 
     items.push({
+      item_no: Number(m[1]),
       item_code: m[2],
       description: m[3].trim(),
       qty: toNumber(q[1]),
@@ -144,7 +147,8 @@ export async function parseNestlePo(data: Uint8Array): Promise<ParsedPo> {
     customer_name,
     customer_address,
     vat_rate: 7.5,
-    items: items.map(({ item_code, description, qty, unit_price }) => ({
+    items: items.map(({ item_no, item_code, description, qty, unit_price }) => ({
+      item_no,
       item_code,
       description,
       qty,
