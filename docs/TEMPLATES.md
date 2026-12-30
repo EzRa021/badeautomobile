@@ -86,7 +86,7 @@ Number` + `Date`, right `TIN NO` + `P.O NO`. Then a bordered per‑line VAT tabl
 **Table** — header `Item | Quantity | Description | Unit Price | ₦ | K (Amount)`.
 Each item renders as a **4‑line block** (each block ≈66 pt tall, separated by rules):
 1. `item_code` (e.g. `90072381`) · Description · Unit Price · **net amount**
-2. `Item#` (10., 20., …) · Qty · `VAT` **Taxes** · **VAT amount**
+2. `Item#` (the PO's own line number; typed invoices count 10., 20., …) · Qty · `VAT` **Taxes** · **VAT amount**
 3. **Net Price** · `7.50%`
 4. net price value · **gross incl. VAT** (bold)
 
