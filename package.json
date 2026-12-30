@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --import tsx --test lib/utils/discount.test.ts"
+    "test": "node --import tsx --test lib/utils/discount.test.ts lib/utils/item-no.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
