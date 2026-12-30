@@ -62,6 +62,15 @@ export type QuotationInput = z.infer<typeof quotationSchema>;
 
 // ------------------------------------------------------------------ Invoice
 export const invoiceItemSchema = z.object({
+  /** PO line number; blank continues from the line above. */
+  item_no: z.preprocess(
+    (v) => (v == null || String(v).trim() === "" ? null : Number(v)),
+    z
+      .number("Item number must be a whole number")
+      .int("Item number must be a whole number")
+      .positive("Item number must be above zero")
+      .nullable(),
+  ),
   item_code: zOptText,
   description: zRequiredText("Item description"),
   qty: zQty,
