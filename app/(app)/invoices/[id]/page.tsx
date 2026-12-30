@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Pencil } from "lucide-react";
 import { getInvoice } from "@/lib/db/queries";
 import { deleteInvoice, setInvoiceStatus } from "@/lib/actions/invoices";
+import { itemNumbers } from "@/lib/utils/item-no";
 import { formatDisplayDate } from "@/lib/utils/dates";
 import { formatNaira, formatAmount } from "@/lib/utils/money";
 import { PageHeader } from "@/components/app/page-header";
@@ -33,6 +34,7 @@ export default async function InvoiceDetailPage({
   const { id } = await params;
   const inv = await getInvoice(id);
   if (!inv) notFound();
+  const numbers = itemNumbers(inv.items);
 
   return (
     <>
@@ -102,7 +104,7 @@ export default async function InvoiceDetailPage({
               <TableBody>
                 {inv.items.map((it, i) => (
                   <TableRow key={it.id}>
-                    <TableCell className="text-muted-foreground">{(i + 1) * 10}</TableCell>
+                    <TableCell className="text-muted-foreground">{numbers[i]}</TableCell>
                     <TableCell>
                       {it.description}
                       {it.item_code && <span className="ml-1 font-mono text-xs text-muted-foreground">({it.item_code})</span>}
